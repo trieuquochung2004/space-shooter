@@ -1,75 +1,82 @@
-🚀 Space Shooter Web Game
+# 🚀 SPACE SHOOTER — Galactic Arcade Edition
 
-Chào mừng bạn đến với Space Shooter, một tựa game bắn súng không gian phong cách retro cổ điển được xây dựng bằng React, Vite, Tailwind CSS và HTML5 Canvas. Hãy bảo vệ dải ngân hà, tiêu chuẩn hóa các đợt tấn công từ kẻ địch thông minh, nâng cấp hỏa lực và đối đầu với Boss cuối cùng!
+Game bắn phi thuyền không gian 2D chạy trực tiếp trên trình duyệt, xây dựng bằng **React**, **HTML5 Canvas**, **Tailwind CSS**, **Web Audio API** và **Supabase** cho bảng xếp hạng trực tuyến.
 
-🌟 Tính năng & Các Task đã hoàn thành (Tuần 3)
+## ✨ Tính năng nổi bật
 
-[Task 15] Hệ thống Điểm cao (High Score): Tự động lưu trữ và đồng bộ Best Score của người chơi thông qua localStorage trên trình duyệt.
+### 1. Gameplay & Chiến đấu
+* **3 loại thiên thạch đa giác xoay:** Đá xám cổ điển, Sao băng nham thạch có vệt lửa rơi nhanh và Đá tinh thể tím bay lượn sóng (Zigzag).
+* **Boss nhiều cấp vô tận (Endless Boss):** Xuất hiện theo mốc điểm với tạo hình, thanh máu và kiểu bắn riêng biệt:
+  * **Cấp 1 — Chiến Giáp Đỏ:** Bắn đạn 3 tia.
+  * **Cấp 2 — Bạch Tuộc Không Gian:** Xúc tu uốn lượn động, bắn quạt 5 tia.
+  * **Cấp 3+ — Chúa Tể Hư Không:** Có hào quang năng lượng, bắn quạt 5 tia kèm đạn ngắm thẳng vào người chơi.
+* **Kỹ năng tối thượng — Bom hạt nhân (`E`):** Tích năng lượng từ 0–100% khi hạ địch để quét sạch thiên thạch, xóa toàn bộ đạn Boss và gây sát thương lớn lên Boss.
+* **Hệ thống Combo (`x1` → `x5`):** Tiêu diệt liên tiếp trong thời gian ngắn để nhân điểm và hiển thị chữ bay nổi trực tiếp trên màn hình.
+* **4 Vật phẩm hỗ trợ (Power-Ups):**
+  * `P` — Đạn chùm (6 giây)
+  * `S` — Khiên năng lượng (chặn 1 lần sát thương)
+  * `H` — Hồi +1 máu
+  * `X` — Nhân đôi điểm số (8 giây)
+* **Hangar & Cửa hàng nâng cấp:** Nhặt Xu (`$`) rơi ra trong trận để mở khóa **4 mẫu phi thuyền** (*Vệ Binh Cổ Điển*, *Tia Chớp Striker*, *Pháo Đài Titan*, *Hủy Diệt Phantom*) và nâng cấp vĩnh viễn **3 chỉ số** (*Hỏa Lực Đạn*, *Nòng Bắn Nhanh*, *Nam Châm Hút Xu*).
 
-[Task 16] Trí tuệ nhân tạo Kẻ địch nâng cao:
+### 2. Hiệu ứng & Trải nghiệm (Game Juice)
+* **3 mức độ khó (Dễ / Thường / Khó):** Lưu tự động trong `localStorage`, điều chỉnh lượng máu khởi đầu, tốc độ địch, độ dày Boss và hệ số thưởng điểm/Xu.
+* **Màn hình chính sinh động:** Tự động vẽ nền vũ trụ động (tinh vân, hành tinh vành đai, sao băng) hoặc tự nạp ảnh tùy chỉnh nếu đặt file `menu-bg.jpg` / `.png` / `.webp` trong thư mục `public/`.
+* **Hiệu ứng chiến đấu:** Nền sao 3 lớp Parallax, rung màn hình mượt (Screen Shake), khựng khung hình (Hitstop), chớp trắng khi mục tiêu trúng đạn (Hit-Flash), cảnh báo Boss xuất hiện, chớp đỏ khi mất máu kèm viền cảnh báo khi còn 1 máu và 1.5 giây bất tử sau khi trúng đạn.
+* **Âm thanh Retro 2 kênh (Web Audio API):** Tổng hợp trực tiếp nhạc nền riêng cho Màn hình chính, Chiến đấu và Boss cùng các hiệu ứng âm thanh (bắn, nổ nhiễu trắng, nhặt xu, còi báo Boss...) mà không cần file âm thanh ngoài. Hỗ trợ nút bật/tắt riêng **Nhạc nền (`🎵`)** và **Âm hiệu (`🔊`)**.
+* **HUD trực quan & Hỗ trợ Mobile:** Hiển thị thanh đếm ngược Power-Up (nhấp nháy cảnh báo khi còn dưới 2 giây), menu Tạm dừng (`P`) đầy đủ tùy chọn và cụm nút điều khiển cảm ứng trên điện thoại.
 
-Kẻ địch tốc độ cao (Fast Enemy): Di chuyển nhanh gấp đôi để tăng độ thử thách khi né tránh.
+### 3. Tài khoản, Hồ sơ & Bảng xếp hạng
+* **Tài khoản & Chế độ Khách:** Đăng ký/đăng nhập lưu điểm cao, Xu, phi thuyền và tiến trình riêng theo từng tài khoản.
+* **8 Huy hiệu thành tích (Achievements):** Tự động mở khóa và thưởng Xu cuối trận (*Phi Công Tập Sự*, *Kẻ Diệt Boss*, *Ác Mộng Thiên Hà*, *Bất Tử Qua Level 5*, *Thiện Xạ 10.000*, *Vua Combo*, *Chiến Binh Thép*, *Đại Gia Ngân Hà*). Có thể chọn đeo làm **Danh hiệu** hiển thị cạnh tên trên BXH.
+* **Hồ sơ cá nhân:** Xem tổng thống kê (số trận, Boss đã hạ, Max Combo, Level cao nhất) và **lịch sử 5 trận gần nhất**.
+* **Bảng xếp hạng Top 10 (Online & Local):** Đồng bộ điểm cao và danh hiệu lên máy chủ **Supabase** để đua Top trực tuyến, đồng thời có chế độ xem BXH cục bộ trên máy.
 
-Kẻ địch lượn sóng (Zigzag Enemy): Quỹ đạo bay theo hình sin mềm mại, khó phán đoán và tiêu diệt hơn.
+---
 
-[Task 17] Hệ thống Cấp độ tăng dần (Level System): Độ khó tự động tăng theo mỗi 1000 điểm đạt được, tích hợp giao diện hiển thị Level theo thời gian thực.
+## 🎮 Điều khiển
 
-[Task 18] Điều khiển cảm ứng trên Mobile: Giao diện tối ưu hoàn toàn cho thiết bị di động với các nút bấm ảo tinh tế (⬅, ➡, và nút BẮN).
+| Thao tác | Máy tính (Desktop) | Điện thoại (Mobile) |
+| :--- | :--- | :--- |
+| Di chuyển | `W A S D` hoặc Phím mũi tên | Nút `⬅` / `➡` góc dưới trái |
+| Bắn đạn | `Space` | Nút `BẮN` góc dưới phải |
+| Bom hạt nhân (Ultimate) | `E` | Nút `💣` góc dưới phải |
+| Tạm dừng | `P` hoặc nút `⏸️` trên HUD | Nút `⏸️` trên HUD |
 
-[Task 19] Hệ thống Vật phẩm hỗ trợ (Power-Ups):
+---
 
-P (Power-Up): Bắn đạn chùm 3 hướng.
+## 🛠️ Công nghệ sử dụng
 
-S (Shield): Tạo lớp khiên năng lượng bảo vệ tàu khỏi sát thương.
+* **Frontend:** React, Vite, HTML5 Canvas 2D, Tailwind CSS
+* **Âm thanh:** Web Audio API
+* **Lưu trữ & BXH Online:** `localStorage` + Supabase REST API (`fetch`)
+* **Triển khai:** Vercel
 
-H (Health): Hồi phục máu cho người chơi (tối đa 3 HP).
+---
 
-X (Double Score): Nhân đôi điểm số khi tiêu diệt kẻ địch trong khoảng thời gian ngắn.
+## 📂 Cấu trúc thư mục
 
-[Task 20] Triển khai ứng dụng (Cloud Deployment): Đã cấu hình và đưa game lên hoạt động trực tuyến qua nền tảng Vercel.
-
-🎮 Hướng dẫn cách chơi
-
-💻 Điều khiển trên Máy tính (Desktop)
-
-Di chuyển: Sử dụng các phím W, A, S, D hoặc các Phím mũi tên (↑, ↓, ←, →).
-
-Bắn đạn: Nhấn phím Space (Phím cách).
-
-Tạm dừng / Tiếp tục: Nhấn phím P.
-
-📱 Điều khiển trên Điện thoại (Mobile)
-
-Sử dụng hai nút điều hướng ⬅ và ➡ ở góc dưới bên trái để lái tàu.
-
-Chạm vào nút BẮN màu đỏ ở góc dưới bên phải để xả đạn.
-
-🛠️ Hướng dẫn Cài đặt & Chạy dự án tại Local
-
-Để chạy dự án này trên máy tính cá nhân của bạn, hãy thực hiện các bước sau:
-
-Clone kho lưu trữ về máy:
-
-git clone https://github.com/trieuquochung2004/space-shooter.git
-cd space-shooter
-
-
-Cài đặt các gói thư viện phụ thuộc:
-
-npm install
-
-
-Khởi động môi trường chạy thử (Development Server):
-
-npm run dev
-
-
-Mở trình duyệt web của bạn và truy cập vào địa chỉ: http://localhost:5173.
-
-🚀 Bản Demo Trực tuyến (Live Demo)
-
-Bạn có thể trải nghiệm game trực tiếp trên web tại đây: Space Shooter on Vercel
-
-👨‍💻 Tác giả
-
-Triệu Quốc Hưng (Mã sinh viên: 221A010561)
+```text
+space-shooter/
+├── public/
+│   ├── ship.png                 # Ảnh phi thuyền mặc định
+│   └── menu-bg.jpg              # (Tùy chọn) Ảnh nền màn hình chính (.jpg/.png/.webp)
+├── src/
+│   ├── components/
+│   │   ├── AuthModal.jsx        # Đăng nhập / Đăng ký
+│   │   ├── GameCanvas.jsx       # Vòng lặp game, Canvas, thiên thạch, Boss & hiệu ứng
+│   │   ├── GameOver.jsx         # Màn hình kết thúc & thông báo huy hiệu mới
+│   │   ├── HUD.jsx              # Điểm, máu, combo, thanh Ultimate & Power-Up
+│   │   ├── Leaderboard.jsx      # Bảng xếp hạng Top 10 (Online & Local)
+│   │   ├── MainMenu.jsx         # Màn hình chính, nền động & chọn độ khó
+│   │   ├── ProfileModal.jsx     # Hồ sơ, 8 Huy hiệu & lịch sử 5 trận gần nhất
+│   │   └── ShopModal.jsx        # Hangar phi thuyền & nâng cấp vĩnh viễn
+│   ├── utils/
+│   │   ├── cloudLeaderboard.js  # Kết nối Supabase REST API cho BXH Online
+│   │   ├── difficulty.js        # Cấu hình 3 mức độ khó
+│   │   ├── sound.js             # Tổng hợp nhạc nền & hiệu ứng Web Audio API
+│   │   └── storage.js           # Quản lý tài khoản, Xu, nâng cấp, huy hiệu & lịch sử
+│   ├── App.jsx
+│   └── main.jsx
+├── .env                         # Biến môi trường Supabase (không commit lên Git)
+└── package.json

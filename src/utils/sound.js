@@ -20,7 +20,7 @@ class SoundManager {
     this.bgmMuted = prefs.bgmMuted;
     this.sfxMuted = prefs.sfxMuted;
     this.bgmTimer = null;
-    this.bgmMode = null; // 'normal' | 'boss' | null
+    this.bgmMode = null; // 'menu' | 'normal' | 'boss' | null
     this.paused = false;
     this.step = 0;
   }
@@ -90,6 +90,7 @@ class SoundManager {
 
   playTone(freq, duration, type = 'square', volume = 0.07, slideTo = null, isBgm = false) {
     if (isBgm ? this.bgmMuted : this.sfxMuted) return;
+    if (isBgm && (!this.ctx || this.ctx.state !== 'running')) return;
     if (!this.ctx) this.init();
     if (!this.ctx || this.ctx.state === 'suspended') return;
 
@@ -105,7 +106,7 @@ class SoundManager {
       }
 
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(volume, now + 0.01);
+      gain.gain.linearRampToValueAtTime(volume, now + 0.015);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
       osc.connect(gain);
@@ -213,7 +214,7 @@ class SoundManager {
     });
   }
 
-  // === NHẠC NỀN 2 BÈ (BASS + MELODY) ===
+  // === NHẠC NỀN (MENU / NORMAL / BOSS) ===
   clearBgmTimer() {
     if (this.bgmTimer) {
       clearInterval(this.bgmTimer);
@@ -223,8 +224,33 @@ class SoundManager {
 
   runBgmLoop(mode) {
     this.clearBgmTimer();
-    const isBoss = mode === 'boss';
 
+    if (mode === 'menu') {
+      // Nhạc nền không gian êm dịu cho Màn hình chính (Am - F - C - G)
+      const menuBass = [110.0, 0, 110.0, 0, 87.31, 0, 87.31, 0, 130.81, 0, 130.81, 0, 98.0, 0, 98.0, 0];
+      const menuArp = [
+        329.63, 440.0, 523.25, 440.0,
+        349.23, 440.0, 523.25, 392.0,
+        329.63, 392.0, 523.25, 659.25,
+        392.0, 493.88, 587.33, 493.88,
+      ];
+
+      this.bgmTimer = setInterval(() => {
+        if (this.bgmMuted || this.paused || document.hidden) return;
+        const idx = this.step % menuArp.length;
+
+        if (menuBass[idx] > 0) {
+          this.playTone(menuBass[idx], 0.42, 'triangle', 0.028, null, true);
+        }
+        if (menuArp[idx] > 0) {
+          this.playTone(menuArp[idx], 0.26, 'sine', 0.022, null, true);
+        }
+        this.step += 1;
+      }, 270);
+      return;
+    }
+
+    const isBoss = mode === 'boss';
     const bassLine = isBoss
       ? [98.0, 98.0, 116.5, 98.0, 130.8, 116.5, 92.5, 98.0]
       : [110.0, 110.0, 130.8, 146.8, 98.0, 98.0, 110.0, 130.8];
